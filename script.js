@@ -184,3 +184,56 @@ document.getElementById("contactForm").addEventListener("submit", function (e) {
     }, 4000);
   }, 1500);
 });
+
+// ====== 3D TILT EFFECT & MOUSE SPOTLIGHT ENGINE ======
+(function init3DEffects() {
+  var cursorGlow = document.getElementById("cursor-glow");
+  if (cursorGlow && window.innerWidth > 768) {
+    document.addEventListener("mousemove", function (e) {
+      cursorGlow.style.opacity = "1";
+      cursorGlow.style.transform =
+        "translate3d(" + e.clientX + "px, " + e.clientY + "px, 0)";
+    });
+    document.addEventListener("mouseleave", function () {
+      cursorGlow.style.opacity = "0";
+    });
+  }
+
+  var tiltCards = document.querySelectorAll(
+    "[data-tilt], .project-card, .skill-category, .stat-card, .timeline-card, .about-img",
+  );
+
+  tiltCards.forEach(function (card) {
+    card.addEventListener("mousemove", function (e) {
+      var rect = card.getBoundingClientRect();
+      var x = e.clientX - rect.left;
+      var y = e.clientY - rect.top;
+
+      var centerX = rect.width / 2;
+      var centerY = rect.height / 2;
+
+      var rotateX = ((y - centerY) / centerY) * -10;
+      var rotateY = ((x - centerX) / centerX) * 10;
+
+      card.style.transform =
+        "perspective(1000px) rotateX(" +
+        rotateX.toFixed(2) +
+        "deg) rotateY(" +
+        rotateY.toFixed(2) +
+        "deg) scale3d(1.02, 1.02, 1.02)";
+      card.style.setProperty(
+        "--mouse-x",
+        ((x / rect.width) * 100).toFixed(1) + "%",
+      );
+      card.style.setProperty(
+        "--mouse-y",
+        ((y / rect.height) * 100).toFixed(1) + "%",
+      );
+    });
+
+    card.addEventListener("mouseleave", function () {
+      card.style.transform =
+        "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+    });
+  });
+})();

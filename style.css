@@ -1240,3 +1240,264 @@ footer {
     gap: 8px;
   }
 }
+
+/* ====== 3D GRAPHICS & ANIMATIONS ====== */
+
+/* 3D Perspective Context */
+
+body {
+  perspective: 1200px;
+}
+
+/* Custom 3D Glowing Cursor Follower */
+
+#cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 380px;
+  height: 380px;
+  margin-left: -190px;
+  margin-top: -190px;
+  background: radial-gradient(
+    circle,
+    rgba(108, 99, 255, 0.22) 0%,
+    rgba(167, 139, 250, 0.08) 45%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+
+@media (max-width: 768px) {
+  #cursor-glow {
+    display: none;
+  }
+}
+
+/* Floating 3D Graphic Shapes in Hero */
+
+.floating-3d-elements {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.floating-shape {
+  position: absolute;
+  color: var(--accent-light);
+  opacity: 0.22;
+  font-size: 2.2rem;
+  filter: drop-shadow(0 0 15px var(--accent-glow));
+  animation: float3D 7s ease-in-out infinite alternate;
+  transform-style: preserve-3d;
+}
+
+.shape-1 {
+  top: 15%;
+  left: 8%;
+  animation-duration: 7.5s;
+  font-size: 2.8rem;
+  color: #6c63ff;
+}
+
+.shape-2 {
+  top: 22%;
+  right: 10%;
+  animation-duration: 9s;
+  animation-delay: -2s;
+  font-size: 2.2rem;
+  color: #a78bfa;
+}
+
+.shape-3 {
+  bottom: 20%;
+  left: 12%;
+  animation-duration: 8s;
+  animation-delay: -4s;
+  font-size: 2.5rem;
+  color: #38bdf8;
+}
+
+.shape-4 {
+  bottom: 22%;
+  right: 12%;
+  animation-duration: 6.5s;
+  animation-delay: -1s;
+  font-size: 2rem;
+  color: #ec4899;
+}
+
+.shape-5 {
+  top: 52%;
+  left: 4%;
+  animation-duration: 10s;
+  font-size: 1.8rem;
+  color: #f59e0b;
+}
+
+@keyframes float3D {
+  0% {
+    transform: translateY(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg)
+      translateZ(0px);
+  }
+  50% {
+    transform: translateY(-22px) rotateX(15deg) rotateY(-18deg) rotateZ(8deg)
+      translateZ(25px);
+  }
+  100% {
+    transform: translateY(-10px) rotateX(-12deg) rotateY(15deg) rotateZ(-6deg)
+      translateZ(10px);
+  }
+}
+
+/* 3D Card Hover Perspective and Light Glare Spotlight */
+
+[data-tilt],
+.project-card,
+.skill-category,
+.stat-card,
+.timeline-card,
+.about-img-wrap {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s ease;
+  position: relative;
+}
+
+.project-card::after,
+.skill-category::after,
+.stat-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.08),
+    transparent 40%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-card:hover::after,
+.skill-category:hover::after,
+.stat-card:hover::after {
+  opacity: 1;
+}
+
+/* Elevated 3D Project Cards */
+
+.project-card {
+  background: rgba(22, 22, 31, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.project-card:hover {
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow:
+    0 25px 50px rgba(108, 99, 255, 0.25),
+    0 10px 20px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.project-3d-floating-icon {
+  font-size: 4rem;
+  opacity: 0.35;
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.5s ease,
+    color 0.5s ease;
+  transform: translateZ(30px);
+}
+
+.project-card:hover .project-3d-floating-icon {
+  transform: translateZ(50px) scale(1.15) rotate(-5deg);
+  opacity: 0.95;
+  color: var(--accent-light);
+}
+
+.project-title {
+  transform: translateZ(20px);
+}
+
+.project-desc {
+  transform: translateZ(15px);
+}
+
+.project-tags {
+  transform: translateZ(25px);
+}
+
+/* 3D Profile Card Depth */
+
+.about-img-wrap {
+  perspective: 1000px;
+}
+
+.about-img {
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    0 0 30px var(--accent-glow);
+  transform-style: preserve-3d;
+}
+
+.about-img:hover {
+  box-shadow:
+    0 30px 60px rgba(108, 99, 255, 0.35),
+    0 0 40px rgba(167, 139, 250, 0.4);
+}
+
+.about-img .pic {
+  transform-style: preserve-3d;
+}
+
+.about-img-label {
+  transform: translateX(-50%) translateZ(35px);
+}
+
+/* Glowing Neon Badges & Highlights */
+
+.section-tag {
+  text-shadow: 0 0 12px var(--accent-glow);
+}
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
