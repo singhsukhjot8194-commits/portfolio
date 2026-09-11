@@ -33,6 +33,18 @@ body {
   line-height: 1.6;
 }
 
+img,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  max-width: 100%;
+}
+
 /* ====== SCROLLBAR ====== */
 
 ::-webkit-scrollbar {
@@ -188,10 +200,12 @@ nav.scrolled {
 #hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  padding: 100px 20px 80px;
 }
 
 #particles-js {
@@ -203,12 +217,15 @@ nav.scrolled {
 .hero-content {
   position: relative;
   z-index: 1;
+  width: min(100%, 760px);
   text-align: center;
-  padding: 0 20px;
 }
 
 .hero-badge {
-  display: inline-block;
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 20px;
   padding: 6px 18px;
   border-radius: 50px;
@@ -217,6 +234,8 @@ nav.scrolled {
   font-size: 0.85rem;
   color: var(--accent-light);
   font-family: "Fira Code", monospace;
+  text-align: center;
+  overflow-wrap: anywhere;
   animation: fadeDown 0.8s ease;
 }
 
@@ -240,6 +259,7 @@ nav.scrolled {
   color: var(--text-muted);
   margin-bottom: 24px;
   font-family: "Fira Code", monospace;
+  overflow-wrap: anywhere;
   animation: fadeUp 0.8s ease 0.35s both;
 }
 
@@ -265,7 +285,7 @@ nav.scrolled {
   max-width: 580px;
   margin: 0 auto 36px;
   color: var(--text-muted);
-  font-size: 1.05rem;
+  font-size: clamp(0.95rem, 2vw, 1.05rem);
   animation: fadeUp 0.8s ease 0.5s both;
 }
 
@@ -381,6 +401,7 @@ section {
 }
 
 .section-inner {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -1090,6 +1111,10 @@ footer {
   .contact-grid {
     gap: 40px;
   }
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Medium Tablets & Small Laptops */
@@ -1112,7 +1137,7 @@ footer {
 
 @media (max-width: 768px) {
   section {
-    padding: 65px 18px;
+    padding: 72px 18px;
   }
   .section-title {
     font-size: clamp(1.6rem, 5vw, 2.2rem);
@@ -1121,13 +1146,14 @@ footer {
     margin-bottom: 40px;
   }
   .nav-inner {
-    padding: 0 20px;
+    padding: 0 max(20px, env(safe-area-inset-left)) 0
+      max(20px, env(safe-area-inset-right));
   }
   .nav-links {
     position: fixed;
-    top: 72px;
-    left: 16px;
-    right: 16px;
+    top: calc(68px + env(safe-area-inset-top));
+    left: max(16px, env(safe-area-inset-left));
+    right: max(16px, env(safe-area-inset-right));
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1177,14 +1203,46 @@ footer {
     font-size: 1.6rem;
   }
   .projects-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
+  }
+  .skills-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .skill-category,
+  .project-body,
+  .timeline-card {
+    padding: 24px 20px;
+  }
+  .skill-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 }
 
 /* Small Mobile Devices */
 
 @media (max-width: 576px) {
+  #hero {
+    min-height: 100svh;
+    padding: 96px 14px 76px;
+  }
+  .hero-badge {
+    font-size: 0.75rem;
+    padding-inline: 12px;
+  }
+  .hero-name {
+    font-size: clamp(2.25rem, 12vw, 3.5rem);
+  }
+  .hero-role {
+    font-size: clamp(0.95rem, 4.5vw, 1.2rem);
+  }
+  .hero-bio {
+    margin-bottom: 28px;
+  }
+  .scroll-indicator {
+    bottom: max(18px, env(safe-area-inset-bottom));
+  }
   .timeline {
     padding-left: 0;
   }
@@ -1215,6 +1273,7 @@ footer {
   .btn {
     width: 100%;
     justify-content: center;
+    min-height: 50px;
   }
   .contact-link {
     padding: 12px;
@@ -1232,7 +1291,13 @@ footer {
     max-width: 240px;
   }
   .hero-name {
-    font-size: 2.1rem;
+    font-size: 2rem;
+  }
+  .hero-role {
+    font-size: 0.9rem;
+  }
+  .hero-bio {
+    font-size: 0.92rem;
   }
   .contact-link {
     flex-direction: column;
